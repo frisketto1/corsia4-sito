@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corsia 4 | Nuoto, allenamenti e sport</title>
+<meta name="description" content="Corsia 4 è un progetto indipendente di divulgazione sul nuoto: allenamenti, curiosità, glossario, ritmo, nutrizione, mobilità ed economia delle piscine.">
+<meta name="claude:search" content="Mini-sito di sport in italiano con focus sul nuoto. Contiene schede di allenamento per livello, domande frequenti apribili, curiosità, costi di una piscina, calcolatore del passo sui 100 metri e bozze di post social. Stile minimale, colori scuri.">
+<style>
+:root{color-scheme:dark;--bg:#0B1120;--card:#131C31;--line:#1E293B;--ink:#F1F5F9;--mute:#94A3B8;--acc:#22D3EE;--ok:#34D399;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{padding:calc(36px + env(safe-area-inset-top,0px)) 20px 36px;margin-bottom:16px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(180deg,transparent 0 34px,rgba(148,163,184,.14) 34px 36px),linear-gradient(135deg,#131C31,#0B1120)}
+header>div,nav,main,footer{max-width:640px;margin-left:auto;margin-right:auto}
+nav,main,footer{padding-left:20px;padding-right:20px}
+h1{font-size:2.5rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+h2{font-size:1.4rem;font-weight:700;margin:28px 0 8px;line-height:1.25}
+h3{font-size:1rem;font-weight:600}
+header p,.mute,footer,label{color:var(--mute)}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+button{font:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--mute);padding:8px 12px;min-height:44px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;font-size:.7rem;white-space:nowrap}
+nav,main{padding-left:14px!important;padding-right:14px!important}
+select{font:inherit;width:100%;padding:11px;margin:4px 0 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+section{display:none;padding-bottom:32px}section.on{display:block}
+#biz{padding-bottom:96px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+details,.card,.post{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}
+.post{padding:24px}.post h3{font-size:1.4rem;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600}
+details p,details ul{margin-top:8px;color:var(--mute)}
+ul{padding-left:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button.go{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;margin-top:10px;padding:14px 16px;color:var(--ink)}
+button.go small{display:block;color:var(--mute)}
+button.go::after{content:"\203A";font-size:1.6rem;color:var(--acc)}
+table{width:100%;border-collapse:collapse;margin-top:12px}td{padding:8px 0;border-bottom:1px solid var(--line)}
+td+td{text-align:right;white-space:nowrap;padding-left:12px}
+td b+b,td+td b{color:var(--acc)}
+td.ok b{color:var(--ok)}
+.bar{margin-top:12px;font-size:.9rem}.bar div{display:flex;justify-content:space-between;gap:8px}
+.bar i{display:block;height:12px;margin-top:4px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:var(--w);background:#22D3EE;border-radius:6px}
+#out h2{color:var(--acc);margin:0}
+input{font:inherit;width:100%;padding:11px;margin:4px 0 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+footer{border-top:1px solid var(--line);padding-top:16px;padding-bottom:24px;font-size:.85rem}
+.ill{display:block;width:100%;height:56px;margin-top:20px;stroke:#64748B;stroke-width:1.5;opacity:.85}
+.ill .c{stroke:#22D3EE;opacity:.7}
+.row[data-g]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px}
+.row[data-g]::-webkit-scrollbar{display:none}
+.row[data-g] button{flex:none;white-space:nowrap;padding:6px 12px;font-size:.85rem}
+.vuoto button{margin-top:10px;color:#22D3EE}
+nav button.wide{grid-column:span 2;flex-direction:row;justify-content:center}
+textarea{font:inherit;width:100%;padding:11px;margin:4px 0 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+.azioni{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.card p,.card h3{overflow-wrap:anywhere}
+@media print{:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--mute:#222;--line:#999}
+body.stampa header,body.stampa nav,body.stampa footer,body.stampa section:not(#all),body.stampa #all>:not(#plan),body.stampa #plan>details:not(.print),body.stampa .azioni{display:none!important}}
+.brand{display:block;width:100%;max-width:420px;height:auto;object-fit:cover;border-radius:14px;margin:0 auto 14px}
+.ig{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid #22D3EE;color:#22D3EE;text-decoration:none}
+</style>
+</head>
+<body>
+<header><div><h1>Corsia 4</h1><p><b style="color:var(--ink)">Nuoti, conti le vasche, perdi il conto.</b> 🏊‍♂️<br>Corsia 4 ti dà ritmi, calcoli e consigli pratici per la piscina. Senza discorsi motivazionali a bordo vasca.</p><p style="font-size:.85rem;margin-top:6px">Un progetto indipendente di divulgazione sul nuoto.</p></div></header>
+<nav>
+<button data-s="home" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M6 10v10h12V10"/></svg>Home</button>
+<button data-s="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg>Allenamenti</button>
+<button data-s="faq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11z"/></svg>Curiosità</button>
+<button data-s="biz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M3 20h18"/></svg>Business</button>
+<button data-s="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M9 2h6M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/></svg>Ritmo</button>
+<button data-s="soc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Social</button>
+<button data-s="nut" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c-6-4-10 3-6 10 2 3 4 3 6 1 2 2 4 2 6-1 4-7 0-14-6-10zM12 8V4"/></svg>Nutrizione</button>
+<button data-s="mob" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM4 9l8 2 8-2M12 11v4l-4 6M12 15l4 6"/></svg>Mobilità</button>
+<button data-s="glo" aria-pressed="false" class="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>Glossario</button>
+<button data-s="qa" aria-pressed="false" class="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4zM10 9h4M12 12h.1"/></svg>Domande</button>
+</nav>
+<main>
+<section id="home" class="on">
+<svg class="ill" viewBox="0 0 320 56" aria-hidden="true"><path d="M0 18q20-10 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/><path class="c" d="M0 38h320M0 50h320"/></svg>
+<h2>Entra in vasca</h2>
+<p>Scegli una scheda, scopri una curiosità o guarda i conti di una piscina.</p>
+<div class="card"><img class="brand" src="assets/corsia4-card.png" alt="Corsia 4" width="960" height="911">
+<h3>Chi siamo</h3><p>“Siamo” suona bene, ma dietro Corsia 4 ci sono io, il mio tempo libero e parecchie ore passate a fissare la riga nera sul fondo. 🫧 Non sono un’agenzia: questo progetto nasce in corsia, tra ripartenze sbagliate e il classico “erano 8 o 10 vasche?”.</p><p style="margin-top:10px">Qui trovi strumenti per calcolare il ritmo e consigli chiari da portare in acqua, anzi, da leggere prima di entrarci. Il sito cresce un po’ alla volta. Intanto <a href="#calc" data-go="calc" style="color:#22D3EE">prova il calcolatore</a> ⏱️ e salva quello che ti serve: il cronometro non fa sconti, i conti li facciamo noi. 🌊</p></div>
+<div class="card"><h3>Seguimi</h3><div class="row" style="margin-top:8px"><a class="ig" href="https://www.instagram.com/progetto_corsia4/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><button type="button" data-social="tiktok">TikTok</button><button type="button" data-social="youtube">YouTube</button></div><p class="mute" id="smsg" aria-live="polite">TikTok e YouTube in arrivo.</p></div>
+<button class="go" data-go="all"><span><b>Allenamenti</b><small>Nove schede, tre livelli. Scegli la tua.</small></span></button>
+<button class="go" data-go="faq"><span><b>Curiosità</b><small>Storie di vasca e risposte rapide.</small></span></button>
+<button class="go" data-go="biz"><span><b>Business</b><small>Costi e ricavi di una piscina.</small></span></button>
+<button class="go" data-go="calc"><span><b>Ritmo</b><small>Metti distanza e tempo, scopri il passo sui 100 m.</small></span></button>
+<button class="go" data-go="soc"><span><b>Social</b><small>Tre idee di post: titolo forte e didascalia pronta.</small></span></button>
+<button class="go" data-go="nut"><span><b>Nutrizione</b><small>Stima il fabbisogno e scopri tre idee per i pasti.</small></span></button>
+<button class="go" data-go="mob"><span><b>Mobilità</b><small>Routine prima e dopo la vasca.</small></span></button>
+<button class="go" data-go="glo"><span><b>Glossario</b><small>Le parole del bordo vasca, con ricerca.</small></span></button>
+<button class="go" data-go="qa"><span><b>Domande</b><small>Scrivi una domanda o proponi un tema.</small></span></button>
+<h2>Il nuoto in breve</h2>
+<p>Quattro stili in gara: stile libero, dorso, rana e farfalla. La vasca olimpica misura 50 metri, la vasca corta 25. Alle Olimpiadi si disputa anche la 10 km in acque libere.</p>
+</section>
+
+<section id="all">
+<svg class="ill" viewBox="0 0 320 56" aria-hidden="true"><path d="M20 8h280v40H20zM20 28h280"/><path class="c" d="M70 18h180q16 0 16 10t-16 10H90m10-6l-10 6 10 6"/></svg>
+<h2>Schede di allenamento</h2>
+<div class="row"><button data-l="0" aria-pressed="true">Principiante</button><button data-l="1">Intermedio</button><button data-l="2">Avanzato</button></div>
+<div id="plan" aria-live="polite"></div>
+<p class="mute">Le schede sono indicative. Adatta il recupero a come stai, fermati se senti dolore e, se serve, chiedi a un istruttore o a un medico.</p>
+</section>
+
+<section id="faq">
+<svg class="ill" viewBox="0 0 320 56" aria-hidden="true"><path d="M160 14a18 18 0 1 0 .1 0M154 8h12M160 8v6M174 19l4-4"/><path class="c" d="M160 22v10l7 5M70 30q10-7 20 0t20 0t20 0M190 30q10-7 20 0t20 0t20 0"/></svg>
+<h2>Curiosità</h2>
+<div class="card"><h3>Da record a Tarzan</h3><p>Nel 1922 Johnny Weissmuller fu il primo a nuotare i 100 m stile libero sotto il minuto. Poi diventò Tarzan al cinema.</p></div>
+<div class="card"><h3>Solo in batteria</h3><p>A Sydney 2000 Eric Moussambani, con pochi mesi di preparazione, chiuse i 100 m in 1:52.72, sostenuto dal pubblico fino al tocco.</p></div>
+<div class="card"><h3>Un centesimo</h3><p>A Pechino 2008 Michael Phelps vinse 8 ori. Quello dei 100 farfalla arrivò per appena 0,01 secondi.</p></div>
+<h2>Domande frequenti</h2>
+<details><summary>Quante volte alla settimana è utile allenarsi?</summary><p>Per chi inizia, due sedute sono una buona base. La frequenza può crescere gradualmente.</p></details>
+<details><summary>Che attrezzatura serve per iniziare?</summary><p>Costume, cuffia e occhialini. Tavoletta e pull buoy sono spesso disponibili in piscina.</p></details>
+<details><summary>Come si respira nello stile libero?</summary><p>Si espira in acqua e si inspira ruotando il capo di lato, senza sollevarlo.</p></details>
+<details><summary>Perché il riscaldamento è importante?</summary><p>Prepara gradualmente muscoli e respirazione al lavoro più intenso.</p></details>
+<details><summary>Qual è l’ordine degli stili nei misti?</summary><p>Gara individuale: farfalla, dorso, rana, stile libero. Staffetta: dorso, rana, farfalla, stile libero.</p></details>
+<details><summary>Quanto si può restare sott’acqua in gara?</summary><p>Nello stile libero, nel dorso e nella farfalla il capo deve emergere entro 15 metri dalla partenza e da ogni virata.</p></details>
+<details><summary>A che temperatura è l’acqua di gara?</summary><p>Nelle competizioni internazionali in vasca è compresa tra 25 e 28 °C.</p></details>
+<details><summary>I “supercostumi” sono ancora ammessi?</summary><p>No. Dal 2010 i costumi integrali in poliuretano sono vietati.</p></details>
+</section>
+
+<section id="biz">
+<svg class="ill" viewBox="0 0 320 56" aria-hidden="true"><path d="M100 50h120M115 50V34h16v16M152 50V24h16v26"/><path class="c" d="M189 50V10h16v40"/></svg>
+<h2>Quanto costa una piscina al mese?</h2>
+<p>Il caso: la piscina comunale di Taggia (Imperia), piano del 2025. Sono previsioni annuali, qui divise per 12 e arrotondate.</p>
+<div class="card"><h3>Peso sui costi mensili</h3><div class="bar"><div><span>Personale</span><b>43%</b></div><i style="--w:43%"></i></div><div class="bar"><div><span>Utenze</span><b>27%</b></div><i style="--w:27%"></i></div><div class="bar"><div><span>Altre voci</span><b>30%</b></div><i style="--w:30%"></i></div></div>
+<table><tr><td>Personale</td><td>oltre 14.100 €</td></tr><tr><td>Utenze (acqua, gas, luce, rifiuti, telefono)</td><td>8.700 €</td></tr><tr><td>Manutenzione ordinaria</td><td>3.300 €</td></tr><tr><td>Affitto</td><td>3.000 €</td></tr><tr><td>Consulenze, assicurazioni, materiali</td><td>3.700 €</td></tr><tr><td><b>Costi</b></td><td><b>circa 32.800 €</b></td></tr><tr><td><b>Ricavi previsti</b></td><td><b>circa 41.000 €</b></td></tr><tr><td><b>Margine stimato al mese</b></td><td class="ok"><b>~ +8.200 €</b></td></tr></table>
+<p class="mute">Stima: ricavi previsti meno le voci di costo elencate. Non è un utile effettivo.</p>
+<div class="card"><h3>Da dove arrivano i ricavi</h3><p>Corsi, abbonamenti, ingressi singoli, agonismo, affitto per eventi e sponsor.</p></div>
+<div class="card"><h3>Il punto</h3><p>Il margine è solo teorico. Meno iscritti o bollette più care possono ridurlo in fretta.</p></div>
+<p class="mute">Fonte: Sanremonews, 29 giugno 2025. Ogni impianto ha numeri diversi.</p>
+</section>
+
+<section id="calc">
+<svg class="ill" viewBox="0 0 320 56" aria-hidden="true"><path d="M60 30a20 20 0 1 0 40 0a20 20 0 1 0-40 0M74 5h12M80 18v12l9 6"/><path class="c" d="M125 18h170M125 30h120M125 42h145"/></svg>
+<h2>Calcola il tuo passo</h2>
+<label for="d">Distanza (metri)</label><input id="d" type="number" inputmode="numeric" min="25" value="400">
+<label for="m">Minuti</label><input id="m" type="number" inputmode="numeric" min="0" value="8">
+<label for="s">Secondi</label><input id="s" type="number" inputmode="decimal" min="0" value="0">
+<div class="card" id="out" aria-live="polite"></div>
+</section>
+
+<section id="nut">
+<svg class="ill" viewBox="0 0 320 56" aria-hidden="true"><path d="M122 28h76a38 22 0 0 1-76 0zM146 50h28"/><path class="c" d="M148 28a9 9 0 0 1 0-17q4 0 5 3q1-3 5-3a9 9 0 0 1 0 17M153 14q0-6 5-9M172 28a12 12 0 0 1 22 0"/></svg>
+<h2>Fabbisogno giornaliero</h2>
+<p class="mute">Stima per adulti.</p>
+<label for="kg">Peso (kg)</label><input id="kg" type="number" inputmode="numeric" value="70" min="35" max="200">
+<label for="cm">Altezza (cm)</label><input id="cm" type="number" inputmode="numeric" value="172" min="130" max="220">
+<label for="eta">Età (anni)</label><input id="eta" type="number" inputmode="numeric" value="30" min="18" max="90">
+<p class="mute" style="font-size:.8rem;margin:-6px 0 12px">Solo dai 18 anni: la formula non è tarata sull’età evolutiva.</p>
+<label for="sx">Sesso biologico (per la formula)</label><select id="sx"><option value="-78">Preferisco non indicarlo</option><option value="-161">Femminile</option><option value="5">Maschile</option></select>
+<label for="fq">Allenamenti a settimana</label><select id="fq"><option value="1.2">Nessuno</option><option value="1.375" selected>1-2</option><option value="1.55">3-4</option><option value="1.725">5 o più</option></select>
+<div class="card" id="kc" aria-live="polite"></div>
+<h2>Idee per i pasti</h2>
+<div class="row" data-g="nut" role="group" aria-label="Filtro"><button data-flt="all" aria-pressed="true">Tutti</button><button data-flt="mattina" aria-pressed="false">Mattina</button><button data-flt="pranzo" aria-pressed="false">Pranzo</button><button data-flt="sera" aria-pressed="false">Sera</button><button data-flt="veg" aria-pressed="false">Vegetariano</button></div>
+<div class="card" data-k="mattina veg"><h3>Dolce prima della vasca</h3><div class="tags"><span>Mattina</span><span>Prima</span><span>Vegetariano</span></div><p>Banana e fette biscottate con miele o marmellata.</p></div>
+<div class="card" data-k="mattina veg"><h3>Colazione dopo la vasca</h3><div class="tags"><span>Mattina</span><span>Dopo</span><span>Vegetariano</span></div><p>Yogurt, fiocchi d’avena, frutta e una manciata di noci.</p></div>
+<div class="card" data-k="mattina veg"><h3>Veloce senza latticini</h3><div class="tags"><span>Mattina</span><span>Prima o dopo</span><span>Vegetariano</span><span>Senza latticini</span></div><p>Pane con crema di arachidi e banana, più un bicchiere d’acqua.</p></div>
+<div class="card" data-k="pranzo"><h3>Schiscetta veloce</h3><div class="tags"><span>Pranzo</span><span>Veloce</span></div><p>Panino integrale con tacchino o tonno, pomodori e un frutto.</p></div>
+<div class="card" data-k="pranzo"><h3>Piatto bilanciato</h3><div class="tags"><span>Pranzo</span><span>Completo</span></div><p>Riso, pollo, verdure di stagione e olio d’oliva.</p></div>
+<div class="card" data-k="pranzo veg"><h3>Bowl di legumi</h3><div class="tags"><span>Pranzo</span><span>Vegetariano</span></div><p>Farro, ceci, verdure, olio d’oliva e semi.</p></div>
+<div class="card" data-k="sera veg"><h3>Cena leggera</h3><div class="tags"><span>Sera</span><span>Leggero</span><span>Vegetariano</span></div><p>Vellutata di verdure, uova e pane.</p></div>
+<div class="card" data-k="sera"><h3>Dopo un allenamento intenso</h3><div class="tags"><span>Sera</span><span>Recupero</span></div><p>Pasta al pomodoro, pesce al forno, patate o pane e verdure.</p></div>
+<div class="card" data-k="sera veg"><h3>Recupero vegetariano</h3><div class="tags"><span>Sera</span><span>Recupero</span><span>Vegetariano</span></div><p>Riso con tofu saltato o lenticchie e verdure.</p></div>
+<div class="card" data-k="spuntino veg"><h3>Spuntino da borsone</h3><div class="tags"><span>Spuntino</span><span>Veloce</span><span>Vegetariano</span></div><p>Frutta, cracker e una piccola porzione di frutta secca.</p></div>
+<div class="card" data-k="spuntino veg"><h3>Idratazione</h3><div class="tags"><span>Idratazione</span><span>Vegetariano</span></div><p>Borraccia a bordo vasca: piccoli sorsi prima, durante e dopo. Anche in acqua si suda.</p></div>
+<div class="card vuoto" hidden><p>Nessun risultato per questo filtro.</p><button type="button">Torna a Tutti</button></div>
+<p class="mute">Indicazioni informative, non una consulenza medica o nutrizionale. La formula (Mifflin-St Jeor) dà solo una stima. Per esigenze specifiche, patologie, allergie o gravidanza rivolgiti a un medico o a un nutrizionista.</p>
+</section>
+
+<section id="mob">
+<svg class="ill" viewBox="0 0 320 56" aria-hidden="true"><path d="M160 6a6 6 0 1 0 .1 0M160 22v14M160 36l-12 16M160 36l12 16"/><path class="c" d="M134 10q8 16 26 16t26-16"/></svg>
+<h2>Mobilità</h2>
+<p class="mute">Movimenti lenti e controllati. Se senti dolore, fermati.</p>
+<div class="row" data-g="mob" role="group" aria-label="Filtro"><button data-flt="all" aria-pressed="true">Tutti</button><button data-flt="pre" aria-pressed="false">Pre-vasca</button><button data-flt="post" aria-pressed="false">Post-vasca</button><button data-flt="extra" aria-pressed="false">Extra</button></div>
+<div class="card" data-k="pre"><h3>Attivazione pre-vasca</h3><div class="tags"><span>5 min</span><span>Spalle, caviglie, torace</span><span>Pre-vasca</span></div><ul><li>Circonduzioni delle braccia: 10 avanti e 10 indietro</li><li>Aperture del torace in piedi: 10</li><li>Rotazioni del busto: 10 per lato</li><li>Cerchi con le caviglie: 10 per direzione</li><li>Slanci incrociati delle braccia: 15</li></ul></div>
+<div class="card" data-k="pre extra"><h3>Spalle e cuffia a secco</h3><div class="tags"><span>7 min</span><span>Spalle</span><span>Pre-vasca o extra</span></div><ul><li>Rotazioni esterne, gomiti ai fianchi, con elastico leggero: 2 × 12</li><li>Rotazioni interne con elastico leggero: 2 × 12</li><li>Aperture con elastico (o senza): 2 × 10</li><li>Scivolamenti delle braccia al muro: 2 × 8</li><li>Scapole avvicinate, braccia a Y: 2 × 8</li></ul></div>
+<div class="card" data-k="pre extra"><h3>Caviglie e spinta a muro</h3><div class="tags"><span>5 min</span><span>Caviglie, gambe</span><span>Pre-vasca o extra</span></div><ul><li>Ginocchio verso il muro, tallone a terra: 10 per lato</li><li>Cerchi con le caviglie: 10 per direzione</li><li>Punte e talloni in alternanza: 15</li><li>Squat lento in posizione di spinta, braccia tese sopra la testa: 10</li><li>Seduto sui talloni, solo se comodo: 30 s</li></ul></div>
+<div class="card" data-k="post"><h3>Defaticamento post-vasca</h3><div class="tags"><span>6 min</span><span>Schiena, pettorali, dorsali</span><span>Post-vasca</span></div><ul><li>Posizione del bambino: 60 s</li><li>Pettorali allo stipite: 30 s per lato</li><li>Dorsali con mani al muro e busto in avanti: 2 × 30 s</li><li>Gatto e mucca: 10 lenti</li><li>Braccio al petto: 30 s per lato</li></ul></div>
+<div class="card" data-k="extra"><h3>Reset schiena e collo</h3><div class="tags"><span>5 min</span><span>Schiena, collo</span><span>Extra</span></div><ul><li>Mento indietro (doppio mento): 8</li><li>Inclinazione laterale del collo: 20 s per lato</li><li>Rotazioni del torace da seduto: 8 per lato</li><li>Scapole indietro e in basso: 10</li><li>In piedi, mani sui fianchi, lieve estensione: 6</li></ul></div>
+<div class="card vuoto" hidden><p>Nessun risultato per questo filtro.</p><button type="button">Torna a Tutti</button></div>
+</section>
+
+<section id="glo">
+<svg class="ill" viewBox="0 0 320 56" aria-hidden="true"><path d="M110 10q25-6 50 4q25-10 50-4v36q-25-6-50 4q-25-10-50-4zM160 14v36"/><path class="c" d="M122 22h24M122 32h24M174 22h24M174 32h24"/></svg>
+<h2>Glossario</h2>
+<label for="q">Cerca un termine</label><input id="q" type="search" placeholder="Es. virata">
+<div class="card t"><h3>Virata</h3><p class="mute">Il cambio di direzione al muro.</p></div>
+<div class="card t"><h3>Recupero attivo</h3><p class="mute">Nuoto o movimento leggero tra sforzi intensi.</p></div>
+<div class="card t"><h3>Soglia aerobica</h3><p class="mute">Intensità facile che puoi reggere a lungo.</p></div>
+<div class="card t"><h3>Soglia anaerobica</h3><p class="mute">Intensità impegnativa ma sostenibile; oltre, la fatica sale in fretta.</p></div>
+<div class="card t"><h3>Pull buoy</h3><p class="mute">Galleggiante tra le gambe per concentrarsi sulle braccia.</p></div>
+<div class="card t"><h3>Palette</h3><p class="mute">Attrezzi per le mani che aumentano la resistenza in acqua.</p></div>
+<div class="card t"><h3>Tavoletta</h3><p class="mute">Sostegno per allenare la gambata.</p></div>
+<div class="card t"><h3>Vasca corta</h3><p class="mute">Piscina da 25 metri.</p></div>
+<div class="card t"><h3>Vasca lunga</h3><p class="mute">Piscina da 50 metri.</p></div>
+<div class="card t"><h3>Negative split</h3><p class="mute">Seconda metà della distanza più veloce della prima.</p></div>
+<div class="card t"><h3>Passo sui 100 m</h3><p class="mute">Tempo medio impiegato ogni 100 metri.</p></div>
+<div class="card t"><h3>SWOLF</h3><p class="mute">Secondi più bracciate in una vasca.</p></div>
+<div class="card t"><h3>Ripartenza</h3><p class="mute">Ogni quanto riparti, pausa inclusa.</p></div>
+<div class="card t"><h3>Drill</h3><p class="mute">Esercizio per migliorare un gesto tecnico.</p></div>
+<div class="card t"><h3>Subacquea</h3><p class="mute">Fase sott’acqua dopo partenza o virata.</p></div>
+<div class="card t"><h3>Sciolto</h3><p class="mute">Nuotata facile e rilassata.</p></div>
+<p id="none" hidden>Nessun termine trovato.</p>
+</section>
+
+<section id="qa">
+<svg class="ill" viewBox="0 0 320 56" aria-hidden="true"><path d="M100 10h80v28h-52l-14 10V38h-14z"/><path class="c" d="M194 20h34v24h-6v8l-10-8h-18zM132 22q8-8 14 0q0 5-7 7M139 33h.1"/></svg>
+<h2>Fai una domanda</h2>
+<p class="mute">Demo locale: le domande restano solo in questo browser e non vengono inviate a nessuno. In futuro il modulo si potrà collegare a Google Form o email.</p>
+<form id="f"><label for="nm">Nome (facoltativo)</label><input id="nm" maxlength="40"><label for="tx">Domanda o argomento</label><textarea id="tx" rows="3" maxlength="500" required></textarea><button type="submit">Salva la domanda</button><p id="fm" class="mute" aria-live="polite"></p></form>
+<h2>Domande salvate</h2><div id="list"></div>
+</section>
+
+<section id="soc">
+<svg class="ill" viewBox="0 0 320 56" aria-hidden="true"><path d="M100 10h36v38h-36zM142 6h36v46h-36z"/><path class="c" d="M184 10h36v38h-36zM154 22l14 8-14 8z"/></svg>
+<h2>Proposte per i social</h2>
+<div class="post"><h3>Ogni percorso inizia dalla prima vasca.</h3><p class="mute">Didascalia: Scopri le schede per principianti e inizia con gradualità. #Corsia4 #nuoto</p></div>
+<div class="post"><h3>15 metri: conosci la regola?</h3><p class="mute">Didascalia: La risposta è nella sezione Curiosità. #Corsia4 #regolamento</p></div>
+<div class="post"><h3>Quanto costa tenere aperta una piscina?</h3><p class="mute">Didascalia: Dall’energia al personale, le voci principali nella sezione Business. #Corsia4 #sportbusiness</p></div>
+</section>
+</main>
+<footer>Corsia 4, bozza dimostrativa. Contenuti informativi su allenamento e nutrizione, non consulenza medica o nutrizionale.</footer>
+<script>
+const P=[
+[["Base",1000,"200 m facili|8 × 50 m stile libero|4 × 50 m gambe|200 m sciolti"],["Tecnica",1100,"200 m facili|8 × 25 m esercizi tecnici|6 × 50 m stile libero|2 × 100 m a scelta|200 m sciolti"],["Resistenza",1200,"200 m facili|4 × 100 m stile libero|8 × 50 m alternando stile e dorso|200 m sciolti"]],
+[["Ritmo",2000,"400 m riscaldamento|8 × 50 m tecnica|10 × 100 m a ritmo costante|200 m sciolti"],["Misti",2200,"400 m riscaldamento|8 × 50 m tecnica dei quattro stili|8 × 100 m misti|8 × 50 m gambe|200 m sciolti"],["Velocità",1800,"400 m riscaldamento|8 × 50 m progressivi|16 × 25 m veloci|4 × 100 m facili|200 m sciolti"]],
+[["Volume",3000,"600 m riscaldamento|12 × 50 m progressivi|15 × 100 m ritmo gara controllato|300 m sciolti"],["Soglia",3500,"600 m riscaldamento|8 × 50 m tecnica|20 × 100 m a ritmo soglia|4 × 50 m gambe|300 m sciolti"],["Fondo",3200,"500 m riscaldamento|4 × 400 m costanti|8 × 100 m pull buoy|300 m sciolti"]]];
+const $=s=>document.querySelectorAll(s);
+function show(i){document.getElementById('plan').innerHTML=P[i].map(([n,m,l],k)=>`<details${k?'':' open'}><summary>${n}<div class="tags"><span>${["Principiante","Intermedio","Avanzato"][i]}</span><span>≈ ${[[30,35,35],[50,55,45],[65,75,70]][i][k]} min</span><span>${m.toLocaleString('it-IT',{useGrouping:'always'})} m</span><span>Zona: ${[["facile","tecnica","aerobica"],["aerobica","tecnica","velocità"],["aerobica","soglia","fondo"]][i][k]}</span></div></summary><ul>${l.split('|').map(x=>'<li>'+x+info(x)+'</li>').join('')}</ul><p>Vasche calcolate su piscina da 25 m.</p></details>`).join('')}
+function info(x){const r=x.match(/(\d+) × (\d+) m/),n=r?r[1]*r[2]:parseInt(x);const rec=r?', recupero '+(+r[2]>=400?45:/veloci/.test(x)?30:20)+' s'+(+r[1]>1?' tra le ripetute':''):'';return ' ('+n/25+' vasche'+rec+')'}
+function pace(){const v=id=>+document.getElementById(id).value,d=v('d'),m=v('m'),s=v('s'),o=document.getElementById('out');if(!(d>0&&m>=0&&s>=0&&m*60+s>0)){o.textContent='Inserisci distanza e tempo maggiori di zero.';return}const t=Math.round((m*60+s)*1000/d);o.innerHTML='Passo medio<h2>'+Math.floor(t/600)+':'+(t%600/10).toFixed(1).padStart(4,'0')+' ogni 100 m</h2>'}
+function kcal(){const v=id=>+document.getElementById(id).value,k=v('kg'),c=v('cm'),e=v('eta'),o=document.getElementById('kc');if(!(k>=35&&k<=200&&c>=130&&c<=220&&e>=18&&e<=90)){o.textContent='Controlla i dati: la stima vale per adulti (18-90 anni).';return}const t=Math.round((10*k+6.25*c-5*e+v('sx'))*v('fq')/50)*50,f=n=>n.toLocaleString('it-IT',{useGrouping:'always'});o.innerHTML='Stima giornaliera<h2 style="margin:0;color:var(--acc)">circa '+f(t)+' kcal</h2><p class="mute">Ripartizione orientativa</p><ul><li>Carboidrati 50%: '+Math.round(t*.5/4)+' g</li><li>Proteine 20%: '+Math.round(t*.2/4)+' g</li><li>Grassi 30%: '+Math.round(t*.3/9)+' g</li></ul>'}
+['kg','cm','eta','sx','fq'].forEach(i=>document.getElementById(i).addEventListener('input',kcal));kcal();
+$('[data-flt]').forEach(b=>b.onclick=()=>{const g=b.parentNode,k=b.dataset.flt;press(g.querySelectorAll('button'),b);document.querySelectorAll('#'+g.dataset.g+' [data-k]').forEach(c=>c.hidden=k!=='all'&&!c.dataset.k.split(' ').includes(k));const s=document.getElementById(g.dataset.g);s.querySelector('.vuoto').hidden=!!s.querySelector('[data-k]:not([hidden])')});
+$('.vuoto button').forEach(b=>b.onclick=()=>b.closest('section').querySelector('[data-flt="all"]').click());
+const SOCIAL={instagram:'',tiktok:'',youtube:''}; // inserisci qui gli indirizzi completi
+$('[data-social]').forEach(b=>b.onclick=()=>{const u=SOCIAL[b.dataset.social];if(u)window.open(u,'_blank','noopener');else document.getElementById('smsg').textContent=b.textContent+': profilo in arrivo.'});
+document.getElementById('q').oninput=e=>{const n=s=>s.toLowerCase(),q=n(e.target.value.trim());let c=0;$('#glo .t').forEach(t=>{t.hidden=!n(t.textContent).includes(q);if(!t.hidden)c++});document.getElementById('none').hidden=c>0};
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+function deco(){$('#plan details').forEach(d=>{const a=el('div','','azioni'),c=el('button','Copia scheda'),s=el('button','Stampa / PDF'),m=el('span','','mute');m.setAttribute('aria-live','polite');
+c.onclick=async()=>{const t=['Corsia 4: '+d.querySelector('summary').firstChild.textContent,[...d.querySelectorAll('.tags span')].map(x=>x.textContent).join(', '),...[...d.querySelectorAll('li')].map(x=>'- '+x.textContent)].join('\n');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const r=el('textarea');r.value=t;document.body.append(r);r.select();try{ok=document.execCommand('copy')}catch(_){}r.remove()}m.textContent=ok?'Copiata!':'Copia non riuscita';setTimeout(()=>m.textContent='',2000)};
+s.onclick=()=>{$('#plan details').forEach(x=>x.classList.remove('print'));d.classList.add('print');d.open=true;document.body.classList.add('stampa');window.print()};
+a.append(c,s,m);d.append(a)})}
+window.addEventListener('afterprint',()=>document.body.classList.remove('stampa'));
+new MutationObserver(deco).observe(document.getElementById('plan'),{childList:true});deco();
+let Q=[];try{const x=JSON.parse(localStorage.getItem('c4q'));if(Array.isArray(x))Q=x}catch(e){}
+function save(){try{localStorage.setItem('c4q',JSON.stringify(Q));return true}catch(e){return false}}
+function draw(){const L=document.getElementById('list');L.textContent='';if(!Q.length){L.append(el('p','Ancora nessuna domanda.','mute'));return}
+Q.forEach((q,i)=>{const k=el('div','','card');k.append(el('h3',q.n||'Anonimo'),el('p',q.t));if(q.r)k.append(el('p','Risposta di prova: '+q.r,'mute'));
+const a=el('div','','azioni'),r=el('button','Rispondi'),x=el('button','Elimina');a.append(r,x);k.append(a);
+r.onclick=()=>{if(k.querySelector('textarea'))return;const t=el('textarea'),ok=el('button','Salva risposta');t.value=q.r||'';t.setAttribute('aria-label','Risposta');ok.onclick=()=>{q.r=t.value.trim();save();draw()};k.append(t,ok);t.focus()};
+x.onclick=()=>{Q.splice(i,1);save();draw()};L.append(k)})}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const t=document.getElementById('tx'),n=document.getElementById('nm');if(!t.value.trim())return;Q.unshift({n:n.value.trim(),t:t.value.trim()});const ok=save();t.value='';document.getElementById('fm').textContent=ok?'Domanda salvata in questo browser.':'Salvataggio non disponibile: resterà solo fino alla chiusura della pagina.';draw()};draw();
+$('[data-go]').forEach(b=>b.onclick=()=>{document.querySelector('[data-s="'+b.dataset.go+'"]').click();scrollTo(0,0)});
+$('#calc input').forEach(i=>i.oninput=pace);pace();
+function press(a,b){a.forEach(x=>x.setAttribute('aria-pressed',x===b))}
+$('[data-s]').forEach(b=>b.onclick=()=>{press($('[data-s]'),b);$('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s))});
+$('[data-l]').forEach(b=>b.onclick=()=>{press($('[data-l]'),b);show(+b.dataset.l)});
+show(0);
+if(location.hash){const t=document.querySelector('[data-s="'+location.hash.slice(1).replace(/[^a-z]/g,'')+'"]');if(t)t.click()}
+</script>
+</body>
+</html>
